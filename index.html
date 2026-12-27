@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>Saiful Info Finder</title>
+<style>
+:root{--bg:#0b1220;--panel:#121d30;--panel2:#18263d;--text:#eef4ff;--muted:#9aabc5;--line:#293a55;--accent:#55a6ff;--good:#45d6a0;--bad:#ff7788}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#172b49 0,#0b1220 55%);font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif;color:var(--text);min-height:100vh}
+.wrap{max-width:920px;margin:auto;padding:25px 15px 45px}.top{display:flex;align-items:center;gap:13px;margin-bottom:24px}.logo{width:48px;height:48px;border-radius:15px;background:linear-gradient(135deg,#1877f2,#45d6a0);display:grid;place-items:center;font-size:24px;font-weight:800}.brand{font-size:21px;font-weight:800}.sub{color:var(--muted);font-size:13px;margin-top:2px}
+.hero{text-align:center;margin:20px 0 27px}.hero h1{font-size:clamp(27px,6vw,42px);margin:0 0 9px}.hero p{color:var(--muted);margin:0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.card{background:linear-gradient(160deg,var(--panel),#101a2b);border:1px solid var(--line);border-radius:20px;padding:21px;box-shadow:0 14px 40px #0003}.card h2{font-size:19px;margin:0 0 7px}.desc{font-size:13px;color:var(--muted);margin:0 0 18px}
+label{display:block;font-size:13px;color:#c7d5ea;margin:0 0 8px}input,select{width:100%;background:#0b1525;border:1px solid #344965;color:var(--text);padding:13px;border-radius:12px;font:inherit;outline:none}input:focus,select:focus{border-color:var(--accent);box-shadow:0 0 0 3px #55a6ff22}
+button,.linkbtn{border:0;border-radius:12px;padding:12px 16px;font:600 14px system-ui;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.primary{background:linear-gradient(135deg,#2789f5,#1765d4);color:white;width:100%;margin-top:12px}.secondary{background:#263a57;color:#eaf3ff}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}.result{margin-top:15px;padding:14px;border-radius:12px;background:#0b1525;border:1px solid var(--line);font-size:14px;line-height:1.65;overflow-wrap:anywhere;min-height:50px}.muted{color:var(--muted)}.good{color:var(--good)}.bad{color:var(--bad)}.pill{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:3px 9px;font-size:11px;color:#b9c9df;margin-bottom:12px}
+.note{margin-top:18px;color:var(--muted);font-size:12px;line-height:1.6;text-align:center}.footer{text-align:center;color:#71839f;font-size:12px;margin-top:26px}.lang{margin-left:auto;width:auto;padding:8px 10px}
+@media(max-width:700px){.grid{grid-template-columns:1fr}.wrap{padding:19px 13px 35px}.card{padding:18px}.hero{margin:17px 0 22px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header class="top"><div class="logo">S</div><div><div class="brand">Saiful Info Finder</div><div class="sub">Simple • Fast • Privacy-friendly tools</div></div><select class="lang" id="language" aria-label="Language"><option value="en">English</option><option value="bn">বাংলা</option></select></header>
+<section class="hero"><h1 data-en="Smart Profile & Phone Checker" data-bn="স্মার্ট প্রোফাইল ও ফোন নম্বর চেকার">Smart Profile & Phone Checker</h1><p data-en="Check a public Facebook profile link and validate an international phone number." data-bn="পাবলিক Facebook প্রোফাইল লিংক পরীক্ষা করুন এবং আন্তর্জাতিক ফোন নম্বর যাচাই করুন।">Check a public Facebook profile link and validate an international phone number.</p></section>
+<section class="grid">
+<article class="card">
+<span class="pill">01 · FACEBOOK</span><h2 data-en="Facebook Profile URL Checker" data-bn="Facebook প্রোফাইল URL চেকার">Facebook Profile URL Checker</h2>
+<p class="desc" data-en="Extract a public username or profile ID from a link. This does not reveal private account information." data-bn="লিংক থেকে পাবলিক ইউজারনেম বা প্রোফাইল আইডি বের করুন। এটি ব্যক্তিগত তথ্য দেখায় না।">Extract a public username or profile ID from a link. This does not reveal private account information.</p>
+<label for="fburl" data-en="Facebook profile URL" data-bn="Facebook প্রোফাইল লিংক">Facebook profile URL</label>
+<input id="fburl" type="url" placeholder="https://www.facebook.com/username">
+<button class="primary" id="checkfb" data-en="Check Profile URL" data-bn="প্রোফাইল লিংক যাচাই">Check Profile URL</button>
+<div class="result" id="fbresult" aria-live="polite"><span class="muted" data-en="Your result will appear here." data-bn="ফলাফল এখানে দেখাবে।">Your result will appear here.</span></div>
+<div class="actions"><button class="secondary" id="copyfb" data-en="Copy username" data-bn="ইউজারনেম কপি">Copy username</button><a class="linkbtn secondary" id="openfb" href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" data-en="Open Facebook" data-bn="Facebook খুলুন">Open Facebook</a></div>
+</article>
+<article class="card">
+<span class="pill">02 · PHONE</span><h2 data-en="Phone Number Checker" data-bn="ফোন নম্বর চেকার">Phone Number Checker</h2>
+<p class="desc" data-en="Validate number format and identify country. Operator data may be unavailable or inaccurate due to number portability." data-bn="নম্বরের ফরম্যাট ও দেশ যাচাই করুন। নম্বর পোর্টেবিলিটির কারণে অপারেটরের তথ্য অনুপলব্ধ বা ভুল হতে পারে।">Validate number format and identify country. Operator data may be unavailable or inaccurate due to number portability.</p>
+<label for="phone" data-en="Phone number (include country code)" data-bn="ফোন নম্বর (দেশের কোডসহ)">Phone number (include country code)</label>
+<input id="phone" type="tel" placeholder="+8801XXXXXXXXX" autocomplete="tel">
+<button class="primary" id="checkphone" data-en="Validate Number" data-bn="নম্বর যাচাই">Validate Number</button>
+<div class="result" id="phoneresult" aria-live="polite"><span class="muted" data-en="Your result will appear here." data-bn="ফলাফল এখানে দেখাবে।">Your result will appear here.</span></div>
+</article>
+</section>
+<p class="note" data-en="Privacy note: checks happen in your browser. No reverse lookup, live location, private profile data, or account-owner identity is provided. Phone validation uses Google's libphonenumber metadata loaded from a public CDN." data-bn="গোপনীয়তা: যাচাই আপনার ব্রাউজারেই হয়। কোনো রিভার্স লুকআপ, লাইভ লোকেশন, ব্যক্তিগত প্রোফাইল তথ্য বা অ্যাকাউন্ট মালিকের পরিচয় দেখানো হয় না। ফোন যাচাইয়ের জন্য পাবলিক CDN থেকে libphonenumber ডেটা লোড হয়।">Privacy note: checks happen in your browser. No reverse lookup, live location, private profile data, or account-owner identity is provided. Phone validation uses Google's libphonenumber metadata loaded from a public CDN.</p>
+<div class="footer">© 2026 Saiful Info Finder</div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/libphonenumber-js@1.11.20/bundle/libphonenumber-js.min.js"></script>
+<script>
+let extractedUsername = "";
+const $ = id => document.getElementById(id);
+function parseFacebook(raw){
+  let url;
+  try { url = new URL(raw.trim()); } catch(e) { throw new Error("Enter a complete, valid URL (including https://)."); }
+  const host = url.hostname.toLowerCase().replace(/^www\./,"");
+  if(!["facebook.com","m.facebook.com","mbasic.facebook.com","web.facebook.com"].includes(host)) throw new Error("This is not a Facebook URL.");
+  const parts = url.pathname.split("/").filter(Boolean);
+  if(!parts.length) throw new Error("The link does not contain a public username or profile ID.");
+  const reserved = ["profile.php","people","watch","photo.php","groups","pages","events","login","share"];
+  let label = "", value = "";
+  if(parts[0].toLowerCase()==="profile.php"){
+    value = url.searchParams.get("id") || "";
+    label = "Profile ID";
+  } else if(parts[0].toLowerCase()==="people" && parts.length>=2){
+    value = parts[1]; label = "Public profile slug / ID";
+  } else if(reserved.includes(parts[0].toLowerCase())){
+    throw new Error("This link is not a direct public profile URL. Paste a profile link instead.");
+  } else {
+    value = parts[0]; label = "Public username";
+  }
+  if(!value) throw new Error("Could not find a username or profile ID in this URL.");
+  return {value,label,canonical:"https://www.facebook.com/"+(label==="Profile ID"?"profile.php?id="+encodeURIComponent(value):encodeURIComponent(value))};
+}
+$("checkfb").addEventListener("click",()=>{
+ const out=$("fbresult"); extractedUsername="";
+ try{
+  const r=parseFacebook($("fburl").value);
+  extractedUsername=r.value; $("openfb").href=r.canonical;
+  out.innerHTML='<span class="good">✓ Facebook URL format looks valid</span><br><b>'+r.label+':</b> '+escapeHtml(r.value)+'<br><span class="muted">This only parses information visible in the URL; it does not verify that the account exists or is public.</span>';
+ }catch(e){$("openfb").href="https://www.facebook.com/";out.innerHTML='<span class="bad">✕ '+escapeHtml(e.message)+'</span>';}
+});
+$("copyfb").addEventListener("click",async()=>{
+ if(!extractedUsername){$("fbresult").innerHTML='<span class="bad">Check a profile URL first.</span>';return;}
+ try{await navigator.clipboard.writeText(extractedUsername);$("copyfb").textContent="Copied!";setTimeout(()=>$("copyfb").textContent=lang==="bn"?"ইউজারনেম কপি":"Copy username",1500);}catch(e){$("fbresult").innerHTML+='<br><span class="muted">Clipboard unavailable. Username: '+escapeHtml(extractedUsername)+'</span>';}
+});
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+$("checkphone").addEventListener("click",()=>{
+ const raw=$("phone").value.trim(), out=$("phoneresult");
+ if(!raw){out.innerHTML='<span class="bad">Enter a phone number first.</span>';return;}
+ if(!window.libphonenumber){out.innerHTML='<span class="bad">Phone validation library could not load. Check your internet connection and try again.</span>';return;}
+ try{
+  const p=libphonenumber.parsePhoneNumber(raw);
+  const valid=p.isValid(), country=p.country||"Unknown / not determined";
+  out.innerHTML=(valid?'<span class="good">✓ Valid number format</span>':'<span class="bad">✕ Number is not valid according to numbering metadata</span>')+
+   '<br><b>Country:</b> '+escapeHtml(country)+
+   '<br><b>International format:</b> '+escapeHtml(p.formatInternational())+
+   '<br><b>National format:</b> '+escapeHtml(p.formatNational())+
+   '<br><b>Country calling code:</b> +'+escapeHtml(p.countryCallingCode)+
+   '<br><span class="muted">Carrier/operator cannot be reliably determined from the number alone. A valid format does not prove that the number is active or identify its owner.</span>';
+ }catch(e){out.innerHTML='<span class="bad">✕ Could not parse this number. Include the country code, e.g. +8801XXXXXXXXX.</span>';}
+});
+let lang="en";
+$("language").addEventListener("change",e=>{
+ lang=e.target.value;
+ document.documentElement.lang=lang;
+ document.querySelectorAll("[data-en]").forEach(el=>el.textContent=el.dataset[lang]);
+ $("copyfb").textContent=lang==="bn"?"ইউজারনেম কপি":"Copy username";
+});
+</script>
+</body>
+</html>
